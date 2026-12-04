@@ -17,7 +17,7 @@ require (
 	github.com/chromedp/chromedp v0.9.2
 	github.com/coreos/go-systemd/v22 v22.7.0
 	github.com/cortexproject/promqlsmith v0.0.0-20250407233056-90db95b1a4e4
-	github.com/cristalhq/hedgedhttp v0.9.1
+	github.com/cristalhq/hedgedhttp v0.9.2
 	github.com/dustin/go-humanize v1.0.1
 	github.com/efficientgo/core v1.0.0-rc.3
 	github.com/efficientgo/e2e v0.14.1-0.20261029123711-3e70d69890e8
