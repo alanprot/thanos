@@ -123,7 +123,7 @@ require (
 	github.com/tjhop/slog-gokit v0.2.2
 	go.opentelemetry.io/collector/pdata v1.69.0
 	go.opentelemetry.io/collector/semconv v0.128.0
-	go.opentelemetry.io/proto/otlp v1.11.0
+	go.opentelemetry.io/proto/otlp v1.11.1
 	golang.org/x/oauth2 v0.37.0
 	google.golang.org/api v0.305.0
 )
