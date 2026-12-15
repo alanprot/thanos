@@ -345,3 +345,5 @@ replace (
 	// The domain `zenhack.net` expired.
 	zenhack.net/go/util => github.com/zenhack/go-util v0.0.0-20231005031245-66f5419c2aea
 )
+
+replace github.com/prometheus/prometheus => github.com/alanprot/prometheus v1.8.2-0.20261215013745-6a7709a5cbb9

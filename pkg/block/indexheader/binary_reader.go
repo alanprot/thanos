@@ -630,6 +630,12 @@ func newFileBinaryReader(path string, postingOffsetsInMemSampling int, metrics *
 		metrics:                     metrics,
 	}
 
+	if SampledEnabled {
+		if err := r.loadWithSidecar(path + sampledSuffix); err != nil {
+			return nil, err
+		}
+		return r, nil
+	}
 	if err := r.init(); err != nil {
 		return nil, err
 	}
@@ -667,6 +673,14 @@ func (r *BinaryReader) init() (err error) {
 	defer func() {
 		r.metrics.loadDuration.Observe(time.Since(start).Seconds())
 	}()
+	if err := r.readHeaderAndTOC(); err != nil {
+		return err
+	}
+	return r.initSampled()
+}
+
+// readHeaderAndTOC parses the fixed header and the TOC; it reads only the first and last bytes of the file.
+func (r *BinaryReader) readHeaderAndTOC() (err error) {
 	// Verify header.
 	if r.b.Len() < headerLen {
 		return errors.Wrap(encoding.ErrInvalidSize, "index header's header")
@@ -687,7 +701,11 @@ func (r *BinaryReader) init() (err error) {
 	if err != nil {
 		return errors.Wrap(err, "read index header TOC")
 	}
+	return nil
+}
 
+// initSampled walks the symbols and postings offset tables to build the in-memory samples.
+func (r *BinaryReader) initSampled() (err error) {
 	// TODO(bwplotka): Consider contributing to Prometheus to allow specifying custom number for symbolsFactor.
 	r.symbols, err = index.NewSymbols(r.b, r.indexVersion, int(r.toc.Symbols))
 	if err != nil {
